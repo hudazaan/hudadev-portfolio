@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Huda Naaz</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"> 
+<style>
+:root{--bg:#1b1535;--panel:#2a2050;--bd:#f3e9d2;--ink:#f3e9d2;--mute:#b9aedc;--a:#ff6fa5;--b:#4de1c1;--c:#ffd23f;--d:#6c8cff;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{display:flex;flex-direction:column;min-height:100vh;margin:0;color:var(--ink);font:25px/1.4 "VT323",ui-monospace,Menlo,monospace;background-color:var(--bg);
+background-image:linear-gradient(#211a42 4px,transparent 4px),linear-gradient(90deg,#211a42 4px,transparent 4px);background-size:48px 48px;
+padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+a{color:var(--b)}a:hover{color:var(--c)}
+.px,h1,h2,h3,nav,.btn,.lb{font-family:"Press Start 2P","Courier New",monospace;font-weight:400}
+.wrap{display:flex;flex:1;flex-direction:column;width:100%;max-width:940px;min-height:calc(100vh - 75px);margin:0 auto;padding:0 26px 24px}
+nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 18px;padding:24px clamp(24px,4vw,64px) 18px;font-size:12px;line-height:1.6}
+nav a{text-decoration:none;color:var(--mute)}nav a:hover,nav a.on{color:var(--c)}
+nav a.on::before{content:"> ";color:var(--a)}
+nav a.me{display:inline-flex;align-items:baseline;color:var(--ink);font-size:23px;line-height:1;letter-spacing:-4px;text-decoration:none;text-shadow:2px 2px 0 #0d0a1f;transition:transform .15s ease}
+nav a.me .brand-h{color:var(--b)}
+nav a.me .brand-n{color:var(--a)}
+nav a.me .brand-dot{margin-left:4px;color:var(--c);font-size:.6em;letter-spacing:0;text-shadow:none}
+nav a.me:hover{color:var(--ink);text-decoration:none;transform:translateY(-2px)}
+.menu-toggle{display:none}
+.nav-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:14px 18px}
+main{display:flex;flex:1;flex-direction:column;min-height:calc(100vh - 190px)}
+.home-view{display:flex;flex:1;flex-direction:column;justify-content:center;min-height:0;padding-top:clamp(80px,10vh,96px)}
+h1{font-size:clamp(24px,6.4vw,46px);line-height:1.35;margin:0 0 18px;color:var(--c);text-align:center;text-shadow:4px 4px 0 #0d0a1f}
+h2{font-size:clamp(18px,4.2vw,28px);line-height:1.5;margin:24px 0 10px;color:var(--c);text-shadow:3px 3px 0 #0d0a1f}
+h2::before{content:"▶ ";color:var(--a)}
+h3{font-size:13px;line-height:1.7;margin:0;color:var(--b)}
+h3.sh{font-size:14px;margin:50px 0 24px;color:var(--a)}
+.tag{font-size:28px;line-height:1.35;color:var(--ink);text-align:center;max-width:760px;margin:0 auto 20px;padding:0 12px}
+.lead{color:var(--mute);margin:0 0 42px}
+.section-view{padding-top:clamp(56px,9vh,88px)}
+.back{display:inline-block;font-family:"Press Start 2P",monospace;font-size:10px;text-decoration:none;color:var(--ink);margin:0 0 22px;padding:12px 14px;border:2px solid var(--bd);background:var(--panel);box-shadow:4px 4px 0 #0d0a1f;transition:transform .12s,background-color .12s,color .12s}
+.back:hover{color:#1b1535;background:var(--a);transform:translate(-1px,-1px);box-shadow:5px 5px 0 #0d0a1f}
+.back:focus-visible{outline:2px solid var(--c);outline-offset:4px}
+.panel{background:var(--panel);padding:26px 30px;margin:0 6px 40px;box-shadow:0 -6px 0 0 var(--bd),0 6px 0 0 var(--bd),-6px 0 0 0 var(--bd),6px 0 0 0 var(--bd),10px 14px 0 0 #0d0a1f}
+.hd{display:flex;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;align-items:baseline;margin-bottom:6px}
+.when{color:var(--c);white-space:nowrap}
+.meta{color:var(--mute);margin:2px 0 14px}
+.panel p{margin:12px 0}.panel ul{margin:14px 0 0;padding-left:26px}.panel li{margin:12px 0}
+.panel li::marker{color:var(--a)}
+.tags{margin-top:18px}.tags span{display:inline-block;border:3px solid var(--bd);color:var(--ink);padding:0 12px;margin:0 12px 12px 0;background:#1b1535}
+.lk{margin-top:20px;display:flex;gap:10px 28px;flex-wrap:wrap}
+.btn{display:inline-block;font-size:11px;line-height:1.5;text-decoration:none;color:#1b1535;background:var(--c);padding:16px 18px;margin:0 20px 22px 0;box-shadow:0 -4px 0 0 var(--bd),0 4px 0 0 var(--bd),-4px 0 0 0 var(--bd),4px 0 0 0 var(--bd),6px 10px 0 0 #0d0a1f}
+.btn i{display:inline-block;min-width:1em;margin-right:8px;text-align:center;font-size:1.15em;vertical-align:-1px}
+.btn:hover{background:var(--a);color:#1b1535}
+.room{width:100%;display:block;margin:34px 0 0;image-rendering:pixelated;box-shadow:0 -6px 0 0 var(--bd),0 6px 0 0 var(--bd),-6px 0 0 0 var(--bd),6px 0 0 0 var(--bd),12px 16px 0 0 #0d0a1f;max-width:calc(100% - 12px);margin-left:6px;transform:translateX(6px)}
+.room a{cursor:pointer;outline:none}
+.room g.o{transition:transform .12s steps(2)}
+.room a:hover g.o,.room a:focus-visible g.o{transform:translateY(-2px);filter:brightness(1.2)}
+.lb{font-size:2.4px;fill:#f3e9d2;shape-rendering:auto}
+.cap{text-align:center;color:var(--c);margin:34px 0 8px;min-height:32px;font-size:28px}
+.soc{display:flex;gap:10px 30px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+footer{margin-top:auto;padding:120px 0 24px;color:var(--mute);text-align:center}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:560px){
+body{font-size:23px}
+.panel{padding:22px 20px}
+nav{gap:0;padding:20px 24px 18px}
+.menu-toggle{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;width:30px;height:30px;padding:5px;border:2px solid var(--bd);background:var(--panel);color:var(--ink);cursor:pointer}
+.menu-toggle span{display:block;width:16px;height:2px;background:currentColor}
+.menu-toggle:focus-visible,nav a:focus-visible{outline:2px solid var(--c);outline-offset:4px}
+.nav-links{display:none;flex-direction:column;gap:0;width:100%;padding-top:10px}
+.nav-links.open{display:flex}
+.nav-links a{padding:10px 0;border-top:1px solid #514778}
+}
+</style>
+</head>
+
+<body>
+<nav id="nav"></nav>
+<div class="wrap">
+<main id="main"></main>
+<footer>© Made with ❤️ and Crafted with magic by Huda Naaz</footer>
+</div>
+
+<script>
+(function(){
+var L=function(a){return a?'<div class="lk">'+a.map(function(x){return '<a href="'+x[1]+'">'+x[0]+'</a>'}).join('')+'</div>':''};
+var T=function(a){return a?'<div class="tags">'+a.map(function(x){return '<span>'+x+'</span>'}).join('')+'</div>':''};
+var sh=function(t){return '<h3 class="sh">'+t+'</h3>'};
+function it(o){return '<article class="panel"><div class="hd"><h3>'+o.t+'</h3>'+(o.d?'<span class="when">'+o.d+'</span>':'')+'</div>'+(o.m?'<p class="meta">'+o.m+'</p>':'')+(o.p?'<p>'+o.p+'</p>':'')+(o.l?'<ul>'+o.l.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>':'')+T(o.g)+L(o.k)+'</article>';}
+function list(a){return a.map(it).join('');}
+var V={
+about:{n:"About",h:'<h2>About Me</h2><p class="lead"></p>'+list([{t:"Huda Naaz",p:"I am a passionate software developer and a master's student in computer science with hands-on experience in contributing to scalable platforms and problem-solving applications across multiple domains. I enjoy designing solutions that are practical, secure, and impactful, while continuously exploring how technologies can solve everyday problems. Driven by curiosity and a strong learning mindset, I actively engage with developer communities and collaborative projects, always aiming to grow as a developer and create work that makes a meaningful difference. <br> <br> I actively work on open-source cloud-native projects, follows DevOps workflows, CI/CD automation, and containerized deployments. My work spans deep learning systems, computer vision, and agentic AI pipelines with RAG and LLMs, and ML systems built with PyTorch and Scikit-learn. With proven ability to deliver scalable web applications through internships, I create user-focused frontend interfaces, backend APIs, intelligent data-driven components, and deployment-ready software systems used in real environments. <br> <br> Alongside engineering, I am an aspiring researcher. My interest started when I began reading scientific literature in healthtech, focusing on clinical tracking models and digital health informatics, to expand my research knowledge and gain early exposure to how research workflows and structured data work in practice. Moving into a new domain taught me to learn fast, read papers critically, and connect what I find back to my full-stack, DevOps, and ML skills. I'm looking forward to contributing to open-source research projects, working with research communities, learning by reimplementing existing work, and aim to share my results as a preprint. Along the way, I am working through my idea, taking it toward a publication or a practical innovation, while preparing for pre-doctoral research."}])},
+skills:{n:"Skills",h:'<h2>Technical Skills</h2><p class="lead"></p>'+list([
+{t:"Programming Languages",p:"TypeScript, Python, SQL, JavaScript, Java"},
+{t:"Technologies & Frameworks",p:"Node.js, Express.js, React.js, MongoDB (NoSQL), Next.js, TailwindCSS, RESTful APIs"},
+{t:"Tools & DevOps",p:"PyPI (Package Distribution), Git (Version Control), Docker (Containerization, Dockerfiles), Kubernetes (Pods, Deployments, Services, ConfigMaps, Secrets), YAML (Kubernetes manifests), CI/CD pipelines (GitHub Actions), Linux, AWS, bash/shell scripting, Python automation"},
+{t:"ML Skills",p:"NumPy, Pandas, Scikit-learn, PyTorch, FastAPI, OpenVINO, YOLO, OpenCV, Matplotlib, Seaborn, RAG, ChromaDB, NLP, LangChain"},
+{t:"Core Competencies",p:"Literature Review, Research Curation, Paper Analysis, Problem-solving, Teamwork, Agile, System Debugging, Technical Writing and Documentation"}])},
+experience:{n:"Experience",h:'<h2>Experience</h2><p class="lead"></p>'+list([
+{t:"FullStack Intern",d:"Sept. 2025 – Oct. 2025",m:"Shipzu, Remote",l:["Contributed to the development of a multi-tenant Dark Store as a Service (DSaaS) platform, delivering automated operations and analytics for enterprise clients by delivering client-facing features such as a modular, responsive dashboard and reusable UI components built using Next.js, Tailwind, and TypeScript","Worked with 10+ integrated FastAPI endpoints into the dashboard to enable real-time business insights, achieving 20% faster load times"]},
+{t:"Software Engineer Intern",d:"Feb. 2025 – July 2025",m:"SaralPixel - AI Labs, New Delhi",l:["Developed a full-stack role-based healthcare management solution using React.js, Node.js, Express.js, and TypeScript, ensuring secure access and streamlining workflows for users","Designed modular UI components with TailwindCSS, cutting UI build time by 30% and practiced version control with Git to maintain 100% traceability and improve cross-team collaboration efficiency","Partnered with the AI team to collaborate in the development of AI-driven solutions, delivering predictive healthcare features while ensuring high system uptime and better performance"]}])},
+education:{n:"Education",h:'<h2>Education</h2><p class="lead"></p>'+list([
+{t:"Master of Computer Applications",d:"Aug. 2024 – June 2026",m:"Jamia Millia Islamia",p:"CGPA: 8.30<br><b>Coursework:</b> Advanced Data Structures, OOPs, Digital Logic, Software Engineering, Theoretical Computer Science, ML/AI, Data Mining"},
+{t:"Bachelor of Computer Applications",d:"Oct. 2021 – June 2024",m:"Jamia Hamdard",p:"CGPA: 8.85 | Department Rank 2<br><b>Coursework:</b> Computer Networks, Operating Systems, Data Science, DBMS, Cyber Security, Discrete Mathematics, Statistics, Artificial Intelligence"}])},
+projects:{n:"Projects",h:'<h2>Projects</h2><p class="lead"></p>'+list([
+{t:"Kuberef: Cloud-Native Kubernetes CLI Utility",d:"Jan. 2026 – Ongoing",m:"DevOps",l:["A pre-deployment auditing tool built to eliminate CreateContainerConfigError by verifying Kubernetes secrets against live cluster states and reducing debugging time in infrastructure misconfigurations.", "Developed using Python and Kubernetes API, published to PyPI, Typer and Rich for the CLI interface, PyYAML for manifest parsing, Poetry for package management, and optimized for DevOps workflows using a multi-stage Docker build for cross-platform compatibility, and a GitHub Actions CI/CD pipeline for automated testing.", "Usage: <b>pip install kuberef</b>"],k:[["View Project","https://bit.ly/4toMRSS"],["PyPI Publication","https://bit.ly/3MuuawA"]]},
+{t:"Kratos AI: LLM Code Reviewer",d:"March 2026 – Ongoing",m:"DevOps & Agentic AI | Ongoing",l:["An LLM-based code reviewer that integrates into the CI/CD pipelines to monitor GitHub Pull Requests using the GitHub REST API, performing semantic analysis with Llama 3 to identify logic flaws and security risks, and automated the entire lifecycle via GitHub Actions CI/CD.", "Developed a custom RAG pipeline using ChromaDB as a vector store and the Hugging Face Inference API to provide the agent with project-wide context, significantly improving review relevance and logic detection. Designed and iterated prompt structures to ground Llama 3’s reasoning in retrieved context, shaping output toward structured, actionable review feedback"],k:[["View Project","https://bit.ly/41vQOZr"]]},
+{t:"Advanced Driver Assistance System | Major Project Dissertation",d:"Feb. 2026 – April 2026",m:"Computer Vision | Dissertation Submitted",l:["A Computer Vision system designed to democratize road safety through AI-based vehicle proximity and real-time pre-collision detection for legacy vehicles using low-cost hardware. It integrates ultralytics YOLOv8n (optimized via the Intel OpenVINO™ toolkit to achieve 20-47ms latency (21-45 FPS) and reduce inference time by ~70%), and integrated OpenCV for Spatial Geometry and HUD.", "Utilizing an IP-based smartphone camera stream for the detection of vehicles and pedestrians, employes Dynamic Spatial Calibration and Pinhole Camera Geometry to calculate relative distances with a functional MAE of < 10% (2m–15m range), triggers multi-tiered auditory/visual alerts during high-proximity risks, and logs high-risk telemetry for post-event incident analysis and performance benchmarking using SQLite, Pandas, and Matplotlib."],k:[["View Project","https://bit.ly/3OR6UKh"]]},
+{t:"Deep Learning Image Classifier (CNN using PyTorch) | Minor Project",d:"Oct. 2025 – Dec. 2025",m:"Deep Learning",p:"A Deep Learning-Based Image Recognition and Classification System built using Convolutional Neural Network (ResNet-18 architecture) for Synthesized Alien Script Detection, developed using React.js and react-sketch-canvas for the frontend, styled with Bootstrap, Node.js with Express.js for the backend, and FastAPI, Uvicorn, PyTorch, and OpenCV for the ML microservices",k:[["View Project","https://bit.ly/44XLZuf"]]},
+{t:"PlantHub: E-Commerce Platform for Plant Diversity",d:"Feb. 2024 – May 2024",m:"Web Development",p:"A responsive plant-selling website built with HTML5, CSS3, and Vanilla JavaScript for the frontend, Node.js with Express for the backend, Stripe API integration for payment gateway, MongoDB as database, JWT for authentication, bcrypt.js for password hashing, and API testing using Thunder Client",k:[["View Project","https://bit.ly/4s7rS6w"]]},
+{t:"Compliance Tracker Dashboard",d:"Feb. 2026 - March 2026",m:"Web Development",p:"A high-performance, dark-themed dashboard for regulatory compliance tracking across a global client portfolio. Built with Next.js, TailwindCSS, TypeScript, Supabase (PostgreSQL), integrated Docker support, and deployed via Vercel, to manage regulatory tasks across multiple clients by implementing relational task management and providing a searchable portfolio overview, status filtering, automated overdue warnings for pending items, real-time state sync, and a zinc-inspired UI for low eye-strain monitoring.",k:[["View Project","https://bit.ly/4sF5gdo"]]},
+{t:"Finance Dashboard Backend",d:"April 2026 - April 2026",m:"Backend API",l:["A modular Node.js and Express backend for managing financial records with role-based access control. It uses SQLite with Sequelize, JWT auth, bcryptjs password hashing, Swagger UI documentation, and a dashboard service for income, expense, balance, and category-wise aggregation. Includes admin CRUD, analyst insights, and viewer read-only access.", "The API documentation is generated locally using Swagger. Once the server is running (node src/app.js), the interactive documentation and endpoint testing UI can be accessed at: http://localhost:3000/api-docs"],k:[["View Project","https://bit.ly/41MmtWv"]]},
+{t:"Sales Data Analysis Dashboard",d:"March 2026 – March 2026",m:"Data Analytics",p:"Performed end-to-end data analysis on retail sales data by cleaning and transforming raw datasets using Python (Pandas, NumPy) and conducting EDA to identify trends and key revenue drivers. Wrote optimized SQL queries to extract business insights including category-wise revenue, regional performance, and monthly sales trends. Developed an interactive dashboard using Power BI and created supporting reports in Excel (Pivot Tables, Charts) to visualize KPIs, enabling clear communication of insights.",k:[["View Project","https://bit.ly/4bSbcIW"]]}])},
+opensource:{n:"Open Source",h:'<h2>Open Source Contributions</h2><p class="lead"></p>'+list([
+{t:"Outreachy Contributor'2026 (Research Curator): Bioconductor",d:"Oct. 2026 – Present",m:"BugSigDB curation",l:["Read 10+ published human microbiome research papers and curated them into BugSigDB through literature review and paper analysis, extracting study design, participant groups for comparisons, sequencing methods, statistical results, and mapping differentially abundant taxonomic signatures to NCBI TaxIDs","Drafted annotated papers/excel workbooks and cross-checked paper text against figures to flag inconsistencies, documented unclear taxon labels for other curators, reviewed BugSigDB curation policy, collaborated with fellow contributors, and incorporated mentor/peer-review feedback via meetings and community channel across different time zones", "<b>Below are links to my bugsigdb contributions:</b>"],k:[["Studies","https://github.com/waldronlab/BugSigDBcuration/issues?q=is%3Aissue+assignee%3Ahudazaan"],["BugSigDB Entry","https://bugsigdb.org/Special:Contributions/Hudazaan"]]},
+{t:"Kuberef: Open Source Maintainer",l:["Founded and released a python package to build a community of 10+ contributors, 20+ open issues, 20+ merged PRs, 20+ forks and 5+ stars in 48 hours by managing PyPI releases, issue scoping, GitHub Actions CI/CD, code review and PR approvals, contributor guidance through feedback and documentation, and community engagement on Discord", "<b>For Reference, checkout my open source project:</b>"],k:[["View Project","https://github.com/hudazaan/kuberef/"]]},
+{t:"Social Summer of Code'26",p:"Project Admin of open source project kuberef with 10+ active contributors and 15+ forks"},
+{t:"Cloud Native Computing Foundation (CNCF)",l:["Contributed 10+ PRs accross CNCF projects, enhancing kubernetes policy enforcement documentation in Kyverno by validating policy configurations through cluster-level testing in Kind using YAML manifests.","Fixing issues, improving UI consistency and backend logic, and actively engaging in community discussions accross Layer5 and Meshery.","Contributing to feature dev and improving documentations in Krkn and Kmesh.","<b>For refernce, check out a few of my contributions:</b>"],k:[["layer5#all","https://github.com/layer5io/layer5/pulls?q=author%3Ahudazaan"],["meshery#all","https://github.com/meshery/meshery.io/pulls?q=author%3Ahudazaan"],["kyverno#all","https://github.com/kyverno/website/pulls?q=is%3Apr+author%3Ahudazaan"],["krkn-chaos#all","https://github.com/krkn-chaos/website/pulls?q=author%3Ahudazaan"],["kmesh#all","https://github.com/kmesh-net/website/pulls?q=author%3Ahudazaan"],["kmesh-website#all","https://github.com/kmesh-net/kmesh/pulls?q=author%3Ahudazaan"]]},
+{t:"MLH Global Hack Week",p:"(Open-Source & AI/ML Weeks) Engaged with a global developer community through workshops on LangChain-based agents, IoT applications using MediaPipe, MongoDB fundamentals, RAG, Figma Dev Mode, and GitHub Copilot",k:[["Project 1","https://bit.ly/45s5H15"],["Project 2","https://bit.ly/4phe32M"]]},
+{t:"Hacktoberfest'25",p:"Contributed 10+ merged PRs across 4 open-source projects as a super contributor, working with Go, TypeScript, React.js, and Supabase"},
+{t:"GirlScript Summer of Code'25",p:"Mentored to guide contributors in 2 open-source projects through PR reviews and workflow assistance"}])},
+achievements:{n:"Achievements",h:'<h2>Achievements & Certificates</h2><p class="lead"></p>'+list([
+{t:"Amazon ML Challenge 2025",m:"Price Prediction System",p:"Ranked 3,366 / 82,787 (Top 4%)",k:[["View Project","https://bit.ly/4pN3HZL"]]},
+{t:"Unstop Talent Park 2025",p:"Top 100 #Unstoppable Women",k:[["Profile","https://unstop.com/u/hudanaa2203"],["Certificate","https://drive.google.com/file/d/1EIGfwgAYTakOSfaau0gqUrr6ycsIrbIQ/view"]]},
+{t:"The Linux Foundation: LFS158",p:"Introduction to Kubernetes",k:[["Badge","https://www.credly.com/badges/7c73a639-1648-4386-a28c-9337b0b7afbd/"],["Certificate","https://drive.google.com/file/d/1b13SEGDIUIAyCzKimTimtMkf3SN3bgI4/view"]]},
+{t:"The Linux Foundation: LFC111",p:"Open Source Technical Documentation Essentials",k:[["Badge","https://www.credly.com/badges/045feb5c-0e2a-403c-948b-96e6ce28ae81/twitter%20via%20@credly"],["Certificate","https://drive.google.com/file/d/148LlLVFmswZtIVAz6wiTXSK4i6N8oz6w/view"]]},
+{t:"Meshery: CMC",p:"Certified Meshery Contributor Exam",k:[["Badge","https://cloud.layer5.io/user/18e51b09-13cd-4fee-a2b5-2496a0a1e24b?tab=badges&badge=certified-meshery-contributor"],["Certificate","https://cloud.meshery.io/academy/certificates/98a66fce-3131-49f2-afb3-f0f2268c129d"]]},
+{t:"Spoken Tutorial Felicitation- Jamia Hamdard",p:"Best Performers",k:[["Certificate","https://drive.google.com/file/d/1ClVfdMJAp-9zJr46ZE1GUtSi687bwuoi/view"],["Skill Test Series","https://drive.google.com/file/d/1GLWBDYtK7riCSZa9AZ1S2lIkNdPWdfOh/view"]]},
+{t:"IEEE Women in Engineering -Jamia Hamdard",p:"2nd Position- Article Writing Competition for Mindspark 4.0 Magazine Technozova 3.0",k:[["Certificate","https://drive.google.com/file/d/1GHqnjPPqeHwORH9mvHj3r4xvICKSnZKT/view"]]},
+{t:"Kimo Edge'23 Tech Competition- Jamia Hamdard",p:"Rank 7 within DAMDNT",k:[["Certificate","https://drive.google.com/file/d/1Gl7GDDhcpri5899XbB0LWbxteOoyWuyS/view"]]},
+{t:"AWS Training & Certification",p:"Machine Learning Foundation",k:[["Badge","https://www.credly.com/badges/c0efd86e-c355-4c38-9971-e4c15a4dc379/linked_in_profile"]]},
+{t:"Google Cloud Certification",p:"Introduction to GenAI",k:[["Badge","https://www.skills.google/public_profiles/64b0b624-10d1-4420-8647-072bc05b6d17/badges/10617282?utm_medium=social&utm_source=linkedin&utm_campaign=ql-social-share"]]},
+{t:"Meta - Coursera Certification",p:"Introduction to Front-End Development",k:[["Certificate","https://drive.google.com/file/d/1FTxy9-UKXLpaMB-n1vzTQZF9mgLQWsGz/view"]]}])},
+contact:{n:"Contact",h:'<h2>Get In Touch</h2><p class="lead">I\'m always open to discussing new opportunities, innovative projects, or potential collaborations. Feel free to reach out!</p><a class="btn" href="mailto:naazhuda2000@gmail.com"><i class="fas fa-envelope" aria-hidden="true"></i>Email Me</a><a class="btn" href="https://www.linkedin.com/in/hudanaaz17"><i class="fab fa-linkedin" aria-hidden="true"></i>LinkedIn</a><a class="btn" href="https://github.com/hudazaan"><i class="fab fa-github" aria-hidden="true"></i>GitHub</a><a class="btn" href="https://medium.com/@hudadev"><i class="fab fa-medium" aria-hidden="true"></i>Tech notes and Write-Ups</a>'}
+};
+var order=["about","skills","experience","education","projects","opensource","achievements","contact"];
+var P={k:"#120d2b",s:"#3b3470",g:"#4de1c1",p:"#ff6fa5",y:"#ffd23f",w:"#fffaf0",b:"#6c8cff",r:"#d94f4f",n:"#c18a54",m:"#8a7fb0",l:"#4fbf6b"};
+function spr(rows){var o="";rows.forEach(function(r,y){for(var x=0;x<r.length;x++){var c=P[r[x]];if(c)o+='<rect x="'+x+'" y="'+y+'" width="1.02" height="1.02" fill="'+c+'"/>';}});return o;}
+var S={
+laptop:["..kkkkkkkkkkkk..","..kssssssssssk..","..kggggsssssssk.","..ksspppssssssk.","..kggggggssssk..","..kssssssssssk..","..kkkkkkkkkkkk..",".kmmmmmmmmmmmmk.",".kkkkkkkkkkkkkk."],
+books:["..kkkkkkkkkkkk..","..kppppppppppk..","..kkkkkkkkkkkk..",".kkkkkkkkkkkkk..",".kbbbbbbbbbbbk..",".kkkkkkkkkkkkk..","..kkkkkkkkkkkk..","..kyyyyyyyyyyk..","..kkkkkkkkkkkk.."],
+clip:["....kkkk....","..kkkkkkkk..","..kwwwwwwk..","..kwggggwk..","..kwwwwwwk..","..kwppppwk..","..kwwwwwwk..","..kwggggwk..","..kwwwwwwk..","..kkkkkkkk.."],
+helm:["....kkkk....","..k.kyyk.k..",".kkkkkkkkkk.","kkkkbbbbkkkk","..kkb..bkk..","kkkkb..bkkkk",".kkkkbbkkkk.","..k.kyyk.k..","....kkkk...."],
+tro:["..kkkkkkkk..","kkkyyyyyykkk","k.kyyyyyyk.k","k.kyyyyyyk.k","kkkyyyyyykkk","..kyyyyyyk..","...kyyyyk...",".....kk.....","....kyyk....","...kkkkkk..."],
+mail:["..kkkkkkkk..",".krrrrrrrrk.","krrrkkkkrrrk","krrrrrrrrrrk","krrrrrrrrrrk",".kkkkkkkkkk.","....knnk....","....knnk....","..kkkkkkkk.."],
+chip:["..k.k.k.k..","kkkkkkkkkkkk","ksssssssssk.","kssgggggssk.","kssgyyygssk.","kssgyyygssk.","kssgggggssk.","ksssssssssk.","kkkkkkkkkkkk","..k.k.k.k.."],
+cap:["....kkkk....","..kkbbbbkk..",".kbbbbbbbbk.","kkkkkkkkkkkk",".kbbbbbbbbk.","..kbbbbbbk..","...kkkkkk..."],
+plant:["..l..l..",".ll.ll..","llllllll",".llllll.","..kkkk..",".knnnnk.",".knnnnk.","..kkkk.."]};
+function obj(id,full,lab,k,x,y,tx,ty){var r=S[k];return '<a href="#'+id+'" aria-label="'+full+'" data-l="'+full+'"><g class="o"><g transform="translate('+x+' '+y+')">'+spr(r)+'<rect x="-3" y="-3" width="22" height="'+(r.length+6)+'" fill="transparent"/></g><text x="'+tx+'" y="'+ty+'" text-anchor="middle" class="lb">'+lab+'</text></g></a>';}
+function room(){var s='<rect width="160" height="96" fill="#4a3f86"/><rect y="46" width="160" height="2" fill="#3b3270"/><rect y="70" width="160" height="26" fill="#35296a"/><rect x="118" y="6" width="28" height="20" fill="#120d2b"/><rect x="120" y="8" width="11" height="16" fill="#1f2a6b"/><rect x="133" y="8" width="11" height="16" fill="#1f2a6b"/><rect x="124" y="11" width="3" height="3" fill="#ffd23f"/><rect x="136" y="16" width="1.5" height="1.5" fill="#fff"/><rect x="140" y="12" width="1.5" height="1.5" fill="#fff"/><rect x="14" y="40" width="100" height="3" fill="#9a6b3e"/><rect x="14" y="43" width="100" height="1" fill="#120d2b"/><rect x="6" y="66" width="148" height="5" fill="#b07a4a"/><rect x="6" y="71" width="148" height="1" fill="#120d2b"/><rect x="12" y="72" width="4" height="22" fill="#9a6b3e"/><rect x="144" y="72" width="4" height="22" fill="#9a6b3e"/>';
+s+='<g transform="translate(138 58)">'+spr(S.plant)+'</g>';
+s+=obj("about","About","About","books",14,31,22,26)+obj("skills","Skills","Skills","chip",39,31,44,26)+obj("experience","Experience","Experience","clip",18,56,22,53)+obj("education","Education","Education","cap",42,59,49,53)+obj("projects","Projects","Projects","laptop",68,57,76,53)+obj("opensource","Open Source","Open Source","helm",95,31,98,26)+obj("achievements","Achievements","Achievements","tro",66,30,69,22)+obj("contact","Contact","Contact","mail",118,57,124,53);return s;}
+function home(){return '<div class="home-view"><h1>Huda Naaz</h1><p class="tag">Software Developer | Open-Source | Research | Web, ML, DevOps </p><svg class="room" id="room" viewBox="0 0 160 96" shape-rendering="crispEdges" role="group" aria-label="Pixel art room. Each object opens a section.">'+room()+'</svg><p class="cap" id="cap">Pick an object</p></div>';}
+function route(){var h=(location.hash||"").slice(1),v=V[h],m=document.getElementById("main");
+ m.innerHTML=v?'<div class="section-view"><a class="back" href="#home">&lt; BACK TO ROOM</a><div>'+v.h+'</div></div>':home();
+ document.getElementById("nav").innerHTML='<a class="me" href="#home" aria-label="Huda Naaz home"><span class="brand-h">H</span><span class="brand-n">N</span></span></a><button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button><div class="nav-links" id="nav-links">'+order.map(function(k){return '<a href="#'+k+'"'+(k===h?' class="on"':'')+'>'+V[k].n+'</a>'}).join('')+'</div>';
+ var toggle=document.querySelector(".menu-toggle"),links=document.getElementById("nav-links");
+ toggle.addEventListener("click",function(){var open=links.classList.toggle("open");toggle.setAttribute("aria-expanded",String(open))});
+ links.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){links.classList.remove("open");toggle.setAttribute("aria-expanded","false")})});
+ var cap=document.getElementById("cap");if(cap){document.querySelectorAll("#room a").forEach(function(a){var t=function(){cap.textContent="> "+a.getAttribute("data-l")},r=function(){cap.textContent="Pick an object"};a.addEventListener("mouseenter",t);a.addEventListener("mouseleave",r);a.addEventListener("focus",t);a.addEventListener("blur",r)})}
+ document.title=v?v.n+" | Huda Naaz":"Huda Naaz";window.scrollTo(0,0);}
+window.addEventListener("hashchange",route);route();
+})();
+</script>
+
+</body>
+</html>
